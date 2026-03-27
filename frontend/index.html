@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talking Ben Local</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body data-state="idle" data-phone="off">
+  <main class="app-shell">
+    <section class="scene-panel">
+      <div class="scene-frame" id="sceneFrame">
+        <div class="scene-depth" id="sceneDepth">
+          <div class="scene-layer wallpaper-layer" id="backgroundLayer">
+            <img src="/pictures/Ben-background.png" alt="Background" class="scene-image">
+          </div>
+
+          <div class="scene-vignette"></div>
+          <div class="scene-floor-glow"></div>
+
+          <div class="scene-tableau">
+            <div class="scene-layer chair-layer" id="chairLayer">
+              <div class="scene-anchor chair-anchor">
+                <img src="/pictures/Ben-chair.png" alt="Chair" class="scene-image contain-image chair-image">
+              </div>
+            </div>
+
+            <div class="scene-layer rig-layer" id="characterLayer">
+              <div class="scene-anchor character-anchor">
+                <div class="character-rig" id="characterShell">
+                  <div class="character-shadow"></div>
+
+                  <div class="body-shell">
+                    <img src="/pictures/Ben-body-transparent.png" alt="Ben body" class="scene-image contain-image body-image">
+                  </div>
+
+                  <div class="neck-shell">
+                    <div class="neck-bridge"></div>
+                  </div>
+
+                  <div class="head-shell">
+                    <div class="head-stack">
+                      <img src="/pictures/Ben-mouth_closed-transparent.png" alt="Ben face closed mouth" class="scene-image contain-image head-image head-closed">
+                      <img src="/pictures/Ben-mouth_open-transparent.png" alt="Ben face open mouth" class="scene-image contain-image head-image head-open">
+                      <img src="/pictures/Ben-phone-transparent.png" alt="Ben on the phone" class="scene-image contain-image head-image head-phone">
+                    </div>
+                  </div>
+
+                  <button class="hotspot head-hotspot" data-action="poke_head" aria-label="Poke head"></button>
+                  <button class="hotspot ear-hotspot" data-action="pull_ear" aria-label="Pull ear"></button>
+                  <button class="hotspot belly-hotspot" data-action="tap_belly" aria-label="Tap belly"></button>
+                  <button class="hotspot paw-hotspot" data-action="tap_paw" aria-label="Tap paw"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="scene-layer desk-layer" id="foregroundLayer">
+              <div class="scene-anchor desk-anchor">
+                <div class="desk-shell">
+                  <img src="/pictures/Ben-desk-transparent.png" alt="Desk" class="scene-image contain-image desk-image">
+                </div>
+                <div class="desk-surface">
+                  <button class="token-prop food-prop" data-action="eat" aria-label="Give Ben food">
+                    <span class="prop-disc food-disc"></span>
+                    <span class="prop-label">Food</span>
+                  </button>
+                  <button class="token-prop drink-prop" data-action="drink" aria-label="Give Ben a drink">
+                    <span class="prop-cup"></span>
+                    <span class="prop-label">Drink</span>
+                  </button>
+                  <button class="image-prop phone-prop" data-action="phone_answer" data-phone-trigger="true" aria-label="Call Ben">
+                    <img src="/pictures/Ben-phone-transparent.png" alt="" class="scene-image contain-image">
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="caption-card">
+          <div class="status-line">
+            <span id="statusText">Loading Ben...</span>
+            <span id="backendStatus">Checking local backends</span>
+          </div>
+          <p id="captionText">Ben is getting comfortable in his chair.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="control-panel">
+      <header class="panel-header">
+        <div>
+          <p class="eyebrow">Local parody app</p>
+          <h1>Talking Ben LLM</h1>
+        </div>
+        <button id="resetButton" class="ghost-button">Reset chat</button>
+      </header>
+
+      <section class="mode-row">
+        <button id="micButton" class="action-button accent">Push to talk</button>
+        <button id="repeatButton" class="action-button">Repeat mode</button>
+        <button id="phoneButton" class="action-button danger">Call Ben</button>
+      </section>
+
+      <section class="chat-panel">
+        <div id="messages" class="messages"></div>
+        <form id="chatForm" class="composer">
+          <textarea id="chatInput" placeholder="Say something to Ben..." rows="3"></textarea>
+          <div class="composer-row">
+            <label class="accent-picker" for="accentSelect">
+              <span>Accent</span>
+              <select id="accentSelect" aria-label="Choose Ben accent">
+                <option value="irish">Irish</option>
+                <option value="scottish">Scottish</option>
+                <option value="scouse">Scouse</option>
+                <option value="jamaican">Jamaican</option>
+                <option value="bristolian" selected>Bristolian</option>
+              </select>
+            </label>
+            <label class="voice-picker" for="voiceModeSelect">
+              <span>Voice</span>
+              <select id="voiceModeSelect" aria-label="Choose Ben voice mode">
+                <option value="base" selected>Normal</option>
+                <option value="fine_tuned">Fine-tuned</option>
+              </select>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="subtitleToggle" checked>
+              <span>Subtitles</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" id="muteToggle">
+              <span>Mute</span>
+            </label>
+            <button type="submit" class="send-button">Send</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <audio id="audioPlayer"></audio>
+  <script src="/static/app.js"></script>
+</body>
+</html>

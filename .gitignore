@@ -1,0 +1,17 @@
+# Local runtime artifacts and generated outputs
+generated_audio/
+voice_finetune/workspace/
+**/__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+voice_finetune/.venv/
+voice_finetune/.venv-*/
+
+# Project-local Piper runtime and model assets are platform-specific downloads.
+# On this Windows OneDrive path, Git cannot index the Linux symlinks in tts/piper.
+tts/piper/
+tts/voices/
+
+# Local vendor checkout; keep it out of the parent repo unless promoted to a submodule.
+voice_finetune/vendor/piper/

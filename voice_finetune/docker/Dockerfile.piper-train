@@ -1,0 +1,25 @@
+FROM nvcr.io/nvidia/pytorch:22.03-py3
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV NUMBA_CACHE_DIR=/workspace/.numba_cache
+ENV PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y \
+    git \
+    espeak-ng \
+    espeak-ng-data \
+    ffmpeg \
+    libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt
+RUN git clone https://github.com/rhasspy/piper.git
+
+WORKDIR /opt/piper/src/python
+RUN python3 -m pip install --upgrade pip==24.0 wheel setuptools && \
+    python3 -m pip install -e . && \
+    ./build_monotonic_align.sh
+
+WORKDIR /workspace
+
+CMD ["/bin/bash"]
